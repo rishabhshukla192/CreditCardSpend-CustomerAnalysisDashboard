@@ -1,41 +1,84 @@
 
-# Credit Card Financial & Customer Analytics
+# Credit Card Spend & Customer Analytics
+
+ 
 
 ## Project Overview
 
-An end-to-end financial analytics project using Microsoft SQL Server, Power BI, Power Query, and DAX to analyze credit card spending, financial performance, and customer behavior.
+An end-to-end financial analytics project leveraging **Microsoft SQL Server, Power BI, Power Query, and DAX** to analyze credit card spending, customer behavior, and financial performance.
 
-The project combines financial and demographic data to identify spending patterns, high-value customer segments, revenue contribution, and business growth opportunities.
+The project integrates financial and demographic datasets to identify high-value customer segments, spending patterns, geographical trends, and business growth opportunities.
+
+The extended analysis covers **10,293 customers and 667K+ aggregated credit card transactions**.
+
+---
+
+## Key Findings
+
+- **667,234 transactions** representing 45.53 million in total customer spending after incremental data integration.
+- **10.98 million** in combined annual fees and interest income.
+- **Blue credit cards** accounted for approximately 83% of spending in the original dataset.
+- **Bills** emerged as the leading expenditure category by the dashboard's combined financial metric.
+- **Business professionals** contributed the highest combined financial value among occupational segments.
+- **Texas, New York, and California** emerged as leading geographical markets.
+
+---
+
+## Dashboard Previews
+
+### 1. Credit Card Transaction Dashboard
+
+![Transaction Dashboard](Dashboard./CC_Transactions_Dashboard.png)
+
+**Key features:**
+
+- Financial KPI cards and transaction volumes.
+- Quarterly performance and spending trends.
+- Card category-wise financial performance.
+- Expenditure and payment mode analysis.
+- Interactive filters and cross-filtering.
+
+### 2. Credit Card Customer Dashboard
+
+![Customer Dashboard](Dashboard./CC_Customer_Dashboard.png)
+
+**Key features:**
+
+- Weekly financial performance trends.
+- Customer segmentation by age, gender, and income.
+- Occupation and geographical analysis.
+- Education and marital status analysis.
+- Customer satisfaction monitoring.
+
+> The dashboard previews represent the original dataset. The extended SQL analysis incorporates additional customer and financial records.
 
 ---
 
 ## Business Objectives
 
-- Monitor credit card financial performance using key business metrics.
-- Analyze weekly and quarterly spending trends.
-- Identify high-performing credit card categories.
-- Understand customer behavior across age, gender, income, occupation, and region.
-- Evaluate credit card activation, utilization, and delinquency rates.
-- Identify opportunities for customer retention and targeted marketing.
+- Monitor credit card spending and financial performance.
+- Identify high-performing card categories and customer segments.
+- Understand spending behavior across demographics and regions.
+- Evaluate activation, credit utilization, and delinquency rates.
+- Identify customer engagement and targeted marketing opportunities.
 
 ---
 
 ## Tech Stack
 
-| Technology | Application |
+| Technology | Purpose |
 |---|---|
-| MS SQL Server | Database creation, data integration, and analysis |
-| SQL | Joins, CTEs, views, aggregations, and window functions |
-| Power Query | Data transformation and preparation |
-| Power BI | Interactive dashboards and visualization |
-| DAX | KPI measures and calculated columns |
-| CSV | Original and incremental datasets |
+| MS SQL Server | Database management and data integration |
+| SQL | Data validation, transformation, and business analysis |
+| Power Query | Data preparation and transformation |
+| Power BI | Interactive dashboards and business reporting |
+| DAX | Dynamic KPIs and calculated columns |
 
 ---
 
 ## Dataset Description
 
-The dataset consists of two primary tables containing customer demographics and credit card financial information, along with two incremental datasets.
+The dataset consists of customer demographic information and aggregated credit card financial records, along with incremental datasets.
 
 | Dataset | Records | Description |
 |---|---:|---|
@@ -44,283 +87,285 @@ The dataset consists of two primary tables containing customer demographics and 
 | Incremental Customer Data | 185 | Additional customer records |
 | Incremental Credit Card Data | 185 | Additional financial records |
 
-After combining the original and incremental datasets, the database contains 10,293 customer records representing 667,234 aggregated credit card transactions.
+### Customer Attributes
 
-### Customer Data
+Customer ID, age, gender, income, occupation, education, marital status, geographical region, dependents, and customer satisfaction score.
 
-- Customer ID
-- Age and gender
-- Income and occupation
-- Education and marital status
-- State and number of dependents
-- Customer satisfaction score
+### Financial Attributes
 
-### Credit Card Data
+Card category, credit limit, transaction amount, transaction count, annual fees, interest earned, utilization ratio, expenditure category, payment mode, activation status, and delinquency status.
 
-- Card category
-- Credit limit
-- Transaction amount and count
-- Annual fees and interest earned
-- Credit utilization ratio
-- Payment mode and expenditure category
-- Activation and delinquency status
-
-The transaction count represents aggregated customer-level transaction volumes rather than individual transaction rows.
+**Data granularity:** Each financial record contains aggregated customer-level transaction information rather than individual transaction-level records.
 
 ---
 
-## Project Workflow
+## Project Architecture
 
-1. Data collection from CSV files.
-2. Database and table creation in SQL Server.
-3. Data validation and column standardization.
-4. Integration of original and incremental datasets.
-5. SQL-based exploratory and financial analysis.
-6. Customer and financial data modelling.
-7. KPI development using DAX.
-8. Interactive dashboard development using Power BI.
-9. Business insight generation.
+```mermaid
+flowchart TD
+    A[Original CSV Datasets] --> C[MS SQL Server]
+    B[Incremental CSV Datasets] --> C
+    C --> D[Data Validation and Transformation]
+    D --> E[Relational Database]
+    E --> F[SQL Business Analysis]
+    E -. Proposed Data Connection .-> G[Power Query]
+    G --> H[Power BI Data Model]
+    H --> I[DAX Measures and KPIs]
+    I --> J[Transaction Dashboard]
+    I --> K[Customer Dashboard]
+    F --> L[Business Insights]
+    J --> L
+    K --> L
+```
 
 ---
 
-## Data Cleaning and Transformation
+## Data Preparation
 
-- Checked missing values and duplicate customer IDs.
-- Standardized inconsistent column names across datasets.
-- Assigned appropriate data types to financial and demographic attributes.
-- Combined original and incremental data.
-- Created age and income groups for customer segmentation.
-- Validated transaction counts and financial totals.
-- Used primary and foreign keys to maintain referential integrity.
+The extended SQL implementation includes:
+
+- Missing value and duplicate checks.
+- Standardization of inconsistent column names.
+- Appropriate data type assignments.
+- Integration of original and incremental records.
+- Financial metric validation.
+- Customer segmentation based on demographic attributes.
+- Primary and foreign key constraints for data integrity.
 
 ---
 
 ## Data Modelling
 
-The customer and credit card tables are connected using `Client_Num` as the common identifier.
+The customer and credit card datasets are related through `Client_Num`.
 
-| Table | Key |
-|---|---|
-| Customer | Client_Num (Primary Key) |
-| Credit Card | Client_Num (Primary and Foreign Key) |
+```mermaid
+erDiagram
+    CUSTOMER ||--|| CREDIT_CARD : Client_Num
 
-The supplied dataset contains one record per customer in each table, supporting a one-to-one relationship.
+    CUSTOMER {
+        int Client_Num PK
+        int Customer_Age
+        string Gender
+        decimal Income
+        string Customer_Job
+        string State
+    }
 
-This relationship enables financial metrics to be analyzed across customer demographics and geographical segments.
+    CREDIT_CARD {
+        int Client_Num PK,FK
+        string Card_Category
+        decimal Credit_Limit
+        decimal Total_Trans_Amt
+        int Total_Trans_Ct
+        decimal Interest_Earned
+        decimal Annual_Fees
+    }
+```
+
+The one-to-one relationship is supported by the supplied dataset, which contains one record per customer in each table.
+
+This structure enables financial metrics to be analyzed across demographic and geographical segments.
 
 ---
 
 ## SQL Analysis
 
-The SQL scripts cover the following business analyses:
+The SQL implementation extends the dashboard analysis through the following business questions:
 
-- Total customers, spending, transaction count, and financial income.
-- Card category-wise spending and financial contribution.
-- Weekly and quarterly performance trends.
-- Week-on-week growth using the LAG window function.
-- Customer segmentation by age, income, gender, and occupation.
-- Spending analysis across expenditure categories and payment modes.
-- Top five states by spending.
-- Credit utilization, activation, and delinquency analysis.
-- Spending concentration among the top 20% of customers.
+| Business Question | Analytical Approach |
+|---|---|
+| What is the overall financial performance? | KPI aggregation |
+| Which card categories generate the most spending? | Grouping and ranking |
+| How does performance change over time? | Weekly and quarterly analysis |
+| What is the week-on-week growth rate? | LAG window function |
+| Which customer segments contribute the most? | Joins and segmentation |
+| Which states generate the highest spending? | Geographical ranking |
+| What are the activation and delinquency rates? | Conditional aggregation |
+| How concentrated is customer spending? | Customer ranking and CTEs |
 
-### SQL Concepts Used
+### SQL Concepts
 
-- DDL and DML
-- Primary and Foreign Keys
-- INNER JOIN
-- GROUP BY and ORDER BY
-- Aggregate Functions
-- CASE WHEN
-- Common Table Expressions (CTEs)
-- Window Functions
-- Views
-- Conditional Aggregation
+`JOIN` · `GROUP BY` · `CASE WHEN` · `CTE` · `LAG()` · `Window Functions` · `Views` · `Primary Keys` · `Foreign Keys` · `Aggregate Functions`
 
 ---
 
 ## Key Performance Indicators
 
-| KPI | Description |
+| KPI | Calculation |
 |---|---|
-| Total Customers | Number of distinct customers |
+| Total Customers | Distinct customer IDs |
 | Total Transactions | Sum of aggregated transaction counts |
-| Total Spending | Total credit card transaction amount |
-| Interest Earned | Interest income from credit card accounts |
-| Annual Fees | Credit card membership fees |
-| Average Transaction Value | Total spending divided by transaction count |
-| Activation Rate | Percentage of accounts activated |
-| Delinquency Rate | Percentage of delinquent accounts |
-| Credit Utilization | Proportion of available credit utilized |
-| Customer Satisfaction | Average customer satisfaction score |
+| Total Spending | Sum of transaction amounts |
+| Financial Income | Annual fees + interest earned |
+| Average Transaction Value | Total spending / transaction count |
+| Activation Rate | Activated accounts / total accounts |
+| Delinquency Rate | Delinquent accounts / total accounts |
+| Credit Utilization | Revolving balance / credit limit |
+| Customer Satisfaction | Average satisfaction score |
+
+### Illustrative DAX Measures
+
+```dax
+Total Spending =
+SUM(credit_card[Total_Trans_Amt])
+```
+
+```dax
+Total Transactions =
+SUM(credit_card[Total_Trans_Ct])
+```
+
+```dax
+Financial Income =
+SUM(credit_card[Annual_Fees]) +
+SUM(credit_card[Interest_Earned])
+```
+
+```dax
+Average Transaction Value =
+DIVIDE(
+    [Total Spending],
+    [Total Transactions],
+    0
+)
+```
+
+```dax
+Delinquency Rate =
+DIVIDE(
+    SUM(credit_card[Delinquent_Acc]),
+    COUNTROWS(credit_card),
+    0
+)
+```
+
+These measures illustrate the recommended KPI definitions using standardized column names.
 
 ---
 
-## Power BI Dashboards
+## Incremental Data Analysis
 
-### 1. Credit Card Transaction Dashboard
-
-The transaction dashboard focuses on financial performance and credit card usage patterns.
-
-Key features:
-
-- Financial KPI cards
-- Quarterly performance trends
-- Transaction count and amount
-- Performance by credit card category
-- Expenditure category analysis
-- Payment mode analysis
-- Interactive filters for quarter, week, card category, and income group
-
-### Credit Card Transactions Dashboard
-
-![Customer Dashboard](Dashboard./CC_Transactions_Dashboard.png)
-
-
-### 2. Credit Card Customer Dashboard
-
-The customer dashboard focuses on demographic segmentation and customer behavior.
-
-Key features:
-
-- Weekly financial performance
-- Age and gender-based segmentation
-- Income and occupation-wise analysis
-- Geographical performance across top states
-- Education and marital status analysis
-- Customer satisfaction score
-- Interactive slicers and cross-filtering
-
- 
-### Credit Card Customer Dashboard
-
-![Customer Dashboard](Dashboard./CC_Customer_Dashboard.png)
-
-
----
-
-## Key Business Insights
-
-### Original Dataset
-
-- The dataset represents approximately 656K credit card transactions across 10,108 customers.
-- Total recorded customer spending was approximately 44.52 million.
-- Blue credit cards accounted for approximately 83% of total spending.
-- Bills were the largest expenditure category by the dashboard's reported combined financial value.
-- Business professionals contributed the highest reported combined financial value among occupational segments.
-- Texas, New York, and California were among the leading geographical markets.
-
-### Incremental Data Analysis
-
-| KPI | Original Data | Updated Data |
+| Performance Metric | Original Dataset | Updated Dataset |
 |---|---:|---:|
 | Customers | 10,108 | 10,293 |
 | Transactions | 655,651 | 667,234 |
 | Total Spending | 44,522,013 | 45,533,021 |
 | Interest Earned | 7,843,382.23 | 7,982,479.81 |
 | Annual Fees | 2,950,015 | 3,001,510 |
-| Fees + Interest | 10,793,397.23 | 10,983,989.81 |
+| Financial Income | 10,793,397.23 | 10,983,989.81 |
 
-The incremental dataset adds 185 customers and 11,583 transactions, demonstrating how additional records can be incorporated into the analytical database.
+### Incremental Impact
+
+- Customers increased by approximately **1.83%**.
+- Transaction volume increased by approximately **1.77%**.
+- Total recorded spending increased by approximately **2.27%**.
+- Combined fee and interest income increased by approximately **1.77%**.
+
+The incremental dataset demonstrates how additional records can be incorporated into an existing analytical database.
+
+These percentages represent changes in dataset coverage, not necessarily organic business growth.
 
 ---
 
 ## Business Recommendations
 
-- Focus customer engagement campaigns on high-performing credit card segments.
-- Introduce personalized rewards based on expenditure patterns.
-- Explore suitable card upgrade opportunities for eligible customers.
-- Improve activation rates through customer onboarding campaigns.
-- Monitor delinquency and credit utilization to support risk management.
-- Use demographic segmentation to develop targeted marketing strategies.
+| Observation | Recommended Action |
+|---|---|
+| High spending concentration in Blue cards | Strengthen engagement and explore suitable card upgrades |
+| Bills are a leading expenditure category | Explore bill-payment rewards and merchant partnerships |
+| Geographical concentration | Develop region-specific marketing campaigns |
+| Differences in customer spending behavior | Introduce personalized offers and loyalty programs |
+| Activation and delinquency indicators | Improve onboarding and monitor repayment risk |
 
 ---
 
 ## Repository Structure
 
-    Credit-Card-Financial-Analytics/
-    |
-    |-- data/
-    |   |-- customer_data.csv
-    |   |-- customer_data_incremental.csv
-    |   |-- credit_card_data.csv
-    |   |-- credit_card_data_incremental.csv
-    |
-    |-- dashboards/
-    |   |-- credit_card_analytics.pbix
-    |   |-- customer_insights_dashboard.pdf
-    |   |-- transaction_analysis_dashboard.pdf
-    |
-    |-- sql/
-    |   |-- database_setup.sql
-    |   |-- financial_analysis.sql
-    |
-    |-- README.md
+```text
+CreditCardSpend-CustomerAnalysisDashboard/
+│
+├── Data/
+│   ├── Original customer dataset
+│   ├── Original credit card dataset
+│   ├── Incremental customer dataset
+│   └── Incremental credit card dataset
+│
+├── Dashboard./
+│   ├── Power BI report (.pbix)
+│   ├── CC_Customer_Dashboard.png
+│   └── CC_Transactions_Dashboard.png
+│
+├── SQL/
+│   ├── database_setup.sql
+│   └── financial_analysis.sql
+│
+└── README.md
+```
 
 ---
 
-## How to Run the Project
+## Getting Started
 
-### Step 1: Database Setup
+### Prerequisites
 
-- Install Microsoft SQL Server and SQL Server Management Studio (SSMS).
-- Connect to the SQL Server instance.
-- Open and execute `sql/database_setup.sql`.
-- The script creates the CreditCardAnalytics database and imports the supplied data.
-- All records are embedded in the script, so separate CSV imports are not required.
+- Microsoft SQL Server
+- SQL Server Management Studio (SSMS)
+- Microsoft Power BI Desktop
 
-### Step 2: SQL Analysis
+### 1. Clone the Repository
 
-- Open `sql/financial_analysis.sql`.
-- Execute the analytical queries.
-- Explore financial metrics, customer segments, spending trends, and account risk indicators.
+```bash
+git clone https://github.com/rishabhshukla192/CreditCardSpend-CustomerAnalysisDashboard.git
+```
 
-### Step 3: Power BI Dashboard
+### 2. Configure the Database
 
-- Install Microsoft Power BI Desktop.
-- Open `dashboards/credit_card_analytics.pbix`.
-- Explore the existing customer and transaction dashboards.
-- Update the data source settings if required.
-- To use the updated SQL database, configure the SQL Server connection and refresh the data model.
+- Open SQL Server Management Studio.
+- Connect to your SQL Server instance.
+- Execute `SQL/database_setup.sql`.
+
+The setup script contains the supplied records and is designed to create the database, tables, relationships, and integrated datasets.
+
+### 3. Execute SQL Analysis
+
+Open and execute `SQL/financial_analysis.sql` to explore financial KPIs, customer segmentation, spending trends, and account risk indicators.
+
+### 4. Explore the Power BI Dashboard
+
+- Open the `.pbix` file from the `Dashboard.` folder.
+- Explore both interactive dashboard pages.
+- Configure the SQL Server data connection if required.
+- Validate table relationships and column mappings before refreshing with the updated dataset.
 
 ---
 
 ## Limitations
 
-- The dataset contains aggregated financial records rather than individual transaction-level records.
-- The existing dashboard exports represent the original dataset, while the SQL analysis includes incremental records.
-- The original dashboard labels spending, annual fees, and interest combined as revenue. Customer spending is not actual bank revenue; the SQL analysis reports spending separately from fees and interest.
+- The data contains aggregated financial records rather than individual transactions.
+- The dashboard previews represent the original dataset, whereas the extended SQL analysis includes incremental records.
+- The original dashboard combines transaction amounts, fees, and interest under its revenue metric. Customer spending is not bank revenue, so the SQL analysis separates spending from fee and interest income.
 - Complete profitability cannot be calculated without operating costs, funding costs, rewards, and credit losses.
+- The extended SQL scripts and refreshed Power BI connection require validation in a live SQL Server environment.
 
 ---
 
-## Future Improvements
+## Future Scope
 
-- Automated database refresh and reporting.
-- Customer churn prediction.
+- Automated ETL and scheduled dashboard refresh.
+- Customer churn prediction using machine learning.
+- RFM-based customer segmentation.
 - Credit risk classification.
-- Advanced customer segmentation using clustering.
-- Spending trend forecasting.
-- Dynamic monitoring of customer activation and delinquency.
+- Spending forecasting using time-series models.
+- Advanced customer lifetime value analysis.
 
 ---
 
-## Learning Outcomes
+## Acknowledgements
 
-This project demonstrates practical knowledge of:
+The original datasets and Power BI dashboards were referenced from the [Credit Card Financial Dashboard](https://github.com/Sam25752/Credit_card_financial_dashboard) project.
 
-- Relational database management
-- Financial and customer analytics
-- Data cleaning and transformation
-- Advanced SQL querying
-- Power BI data modelling
-- DAX and KPI development
-- Interactive business reporting
-- Data-driven decision-making
+The extended implementation includes SQL database design, incremental data integration, financial metric validation, and additional analytical queries.
 
----
-
- 
 ---
 
 ## Author
@@ -329,4 +374,4 @@ This project demonstrates practical knowledge of:
 
 Indian Institute of Technology (Indian School of Mines), Dhanbad
 
-[GitHub Profile](https://github.com/rishabhshukla192)
+[GitHub](https://github.com/rishabhshukla192)
