@@ -189,7 +189,9 @@ Key features:
 - Interactive slicers and cross-filtering
 
 [View Customer Dashboard]([dashboards/customer_insights_dashboard.pdf](https://github.com/rishabhshukla192/CreditCardSpend-CustomerAnalysisDashboard/blob/main/Dashboard./CC_Customer_Dashboard.png))
+### Credit Card Customer Dashboard
 
+![Customer Dashboard](Dashboard./CC_Customer_Dashboard.png)
 ---
 
 ## Key Business Insights
@@ -313,14 +315,7 @@ This project demonstrates practical knowledge of:
 
 ---
 
-## Acknowledgements
-
-The original dataset and Power BI dashboard implementation were referenced from:
-
-[Credit Card Financial Dashboard - Sam25752](https://github.com/Sam25752/Credit_card_financial_dashboard)
-
-The SQL implementation extends the analysis through database creation, incremental data integration, financial metric validation, and additional analytical queries.
-
+ 
 ---
 
 ## Author
