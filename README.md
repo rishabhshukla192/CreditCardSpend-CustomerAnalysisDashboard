@@ -360,11 +360,7 @@ Open and execute `SQL/financial_analysis.sql` to explore financial KPIs, custome
 
 ---
 
-## Acknowledgements
-
-The original datasets and Power BI dashboards were referenced from the [Credit Card Financial Dashboard](https://github.com/Sam25752/Credit_card_financial_dashboard) project.
-
-The extended implementation includes SQL database design, incremental data integration, financial metric validation, and additional analytical queries.
+ 
 
 ---
 
