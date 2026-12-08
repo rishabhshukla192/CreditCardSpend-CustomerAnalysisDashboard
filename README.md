@@ -172,7 +172,10 @@ Key features:
 - Payment mode analysis
 - Interactive filters for quarter, week, card category, and income group
 
-[View Transaction Dashboard]([dashboards/transaction_analysis_dashboard.pdf](https://github.com/rishabhshukla192/CreditCardSpend-CustomerAnalysisDashboard/blob/main/Dashboard./CC_Transactions_Dashboard.png))
+### Credit Card Transactions Dashboard
+
+![Customer Dashboard](Dashboard./CC_Transactions_Dashboard.png)
+
 
 ### 2. Credit Card Customer Dashboard
 
@@ -188,10 +191,12 @@ Key features:
 - Customer satisfaction score
 - Interactive slicers and cross-filtering
 
-[View Customer Dashboard]([dashboards/customer_insights_dashboard.pdf](https://github.com/rishabhshukla192/CreditCardSpend-CustomerAnalysisDashboard/blob/main/Dashboard./CC_Customer_Dashboard.png))
+ 
 ### Credit Card Customer Dashboard
 
 ![Customer Dashboard](Dashboard./CC_Customer_Dashboard.png)
+
+
 ---
 
 ## Key Business Insights
